@@ -17,8 +17,9 @@ public class ClientHandler implements Runnable {
     private final ChatServer server;
     private PrintWriter out;
     private User user;
-
+    // DAO för att hantera användare i databasen (login, register osv.)
     private final UserDAO userDAO = new UserDatabaseDAO();
+    // DAO för att hantera meddelanden i databasen (spara, hämta osv.)
     private final MessageDAO messageDAO = new MessageDatabaseDAO();
 
     ClientHandler(Socket socket, ChatServer server) {

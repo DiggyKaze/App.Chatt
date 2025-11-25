@@ -8,20 +8,23 @@ import java.sql.SQLException;
 import java.util.Properties;
 
 public class DatabaseUtil {
+    // Singleton-instance - endast en instans av den klass får exitera
     private static DatabaseUtil instance;
+    // Här lagras alla värden som läses från application.properties
     private Properties properties;
-
+    // Privat konstruktor – kan endast anropas inuti klassen (singleton-mönster).
     private DatabaseUtil() {
         properties = new Properties();
 
-        //ClassLoader.getSystemResourceAsStream letar efter application.properties i resource mapen
+        // Laddar application.properties från resources-mappen
         try (InputStream input = ClassLoader.getSystemResourceAsStream("application.properties")) {
             properties.load(input);
+
         } catch (IOException e) {
-            e.printStackTrace();
+            e.printStackTrace(); // Vid fel skrivs stacktrace ut
         }
     }
-
+    // Returnerar den enda instansen av DatabaseUtil
     public static DatabaseUtil getInstance() {
         if (instance == null) {
             instance = new DatabaseUtil();
@@ -29,11 +32,11 @@ public class DatabaseUtil {
         return instance;
     }
 
-    //letar och returnerar specifik text från property filen i resources t.ex b.pass skulle returnera lösenordet
+    // Hämtar ett värde från properties-filen baserat på nyckeln
     private String getProperty(String key) {
         return properties.getProperty(key);
     }
-
+    // Skapar en ny databasanslutning med hjälp av värden från properties-filen
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(getProperty("db.url"),
                 getProperty("db.username"), getProperty("db.password"));
